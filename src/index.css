@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    
+    /* Vibrant, deep premium violet-indigo */
+    --primary: 245 82% 65%;
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 214 32% 93%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 245 82% 95%;
+    --accent-foreground: 245 82% 40%;
+    
+    --destructive: 348 83% 58%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 210 40% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 245 82% 65%;
+    --radius: 1rem;
+  }
+
+  body {
+    @apply bg-[#f8faff] text-[hsl(var(--foreground))] antialiased min-h-screen font-sans selection:bg-primary/20 selection:text-primary relative;
+    background-image: 
+      radial-gradient(at 40% 20%, hsla(245,82%,65%,0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsla(189,100%,56%,0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, hsla(333,100%,54%,0.05) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, hsla(245,82%,65%,0.05) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(22,100%,77%,0.05) 0px, transparent 50%),
+      radial-gradient(at 80% 100%, hsla(242,100%,70%,0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 0%, hsla(343,100%,76%,0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml;utf8,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.05)] supports-[backdrop-filter]:bg-white/60;
+  }
+  
+  .card-shadow {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03), 
+                0 4px 16px -4px rgba(0,0,0,0.04), 
+                0 8px 32px -8px rgba(0,0,0,0.03);
+  }
+  
+  .premium-border {
+    @apply border border-slate-200/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)];
+  }
+}
